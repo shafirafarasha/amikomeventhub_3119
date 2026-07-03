@@ -9,6 +9,14 @@ use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
+    public function create(Event $event)
+    {
+        // Mengambil daftar kategori untuk keperluan menu footer
+     $categories = \App\Models\Category::all();
+
+     return view('checkout.create', compact('event','categories'));
+    }
+
     public function store(Request $request, Event $event)
     {
         // 1. Validasi Input Kredensial Pelanggan

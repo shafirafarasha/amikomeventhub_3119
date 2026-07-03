@@ -62,17 +62,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('partners', PartnerController::class);
 
+ });
+ });
+Route::post('/checkout/{event}', [CheckoutController::class, 'store']) ->name('checkout.store');
+Route::get('/checkout/{event}', [CheckoutController::class, 'create'])->name('checkout.create');
 
+Route::get('/success/{order_id}', [\App\Http\Controllers\CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('/payment/{order_id}', [CheckoutController::class, 'payment'])->name('checkout.payment');
+Route::post('/midtrans/callback', [\App\Http\Controllers\MidtransWebhookController::class, 'handle']);
 
-
-    });
-
-});
-
-    Route::get('/checkout/{event}', [CheckoutController::class, 'create'])
-            ->name('checkout.create');
-
-        Route::post('/checkout/{event}', [CheckoutController::class, 'store'])
-            ->name('checkout.store');
- Route::get('/payment/{order_id}', [CheckoutController::class, 'payment'])
-            ->name('checkout.payment');
