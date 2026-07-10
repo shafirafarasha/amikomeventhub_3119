@@ -25,7 +25,7 @@ Route::view('/profil', 'profil');
 Route::view('/katalog', 'katalog');
 Route::view('/bantuan', 'bantuan');
 
-Route::get('/event', [EventController::class, 'show'])->name('events.show');
+Route::get('/events/{event}', [\App\Http\Controllers\EventController::class, 'show'])->name('events.show');
 Route::get('/checkout', [EventController::class, 'checkout'])->name('checkout');
 Route::get('/my-ticket', [EventController::class, 'ticket'])->name('ticket');
 
